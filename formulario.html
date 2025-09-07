@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formulario y sugerencias - MAR'S</title>
+
+    <!-- Tipografías coquette -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;500&display=swap" rel="stylesheet" />
+
+    <style>
+        body.coquette {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(to bottom right, #ffe6f0, #fff0f5);
+            color: #4b2e39;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            background-color: #fcb8d2;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            font-size: 2.5em;
+            font-family: 'Great Vibes', cursive;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        .container {
+            background-color: #fff5fa;
+            margin: 40px auto 60px;
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(255,182,193,0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .container img.decorativa {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .container h2 {
+            color: #c94f8c;
+            font-size: 2em;
+            margin-bottom: 25px;
+        }
+
+        form p,
+        form label {
+            margin: 15px 0 8px 0;
+            font-weight: 600;
+            color: #4b2e39;
+            font-size: 1em;
+            text-align: left;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 15px;
+            border: 2px solid #fcb8d2;
+            font-size: 1em;
+            font-family: 'Quicksand', sans-serif;
+            color: #4b2e39;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+            background-color: #fff0f5;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        textarea:focus {
+            border-color: #d94c97;
+            outline: none;
+            background-color: #fff0f5;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Botón enviar */
+        input[type="submit"], button[type="submit"] {
+            background-color: #fcb8d2;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        input[type="submit"]:hover,
+        button[type="submit"]:hover {
+            background-color: #e89bbf;
+        }
+
+        /* Botón volver al inicio */
+        a.back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        a.back-link button {
+            background-color: #fcb8d2;
+            border: none;
+            color: white;
+            padding: 12px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        a.back-link button:hover {
+            background-color: #e89bbf;
+        }
+
+        /* Ratings - estrellas */
+        .rating {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: nowrap;
+            user-select: none;
+        }
+
+        .rating input[type="radio"] {
+            display: none;
+        }
+
+        .rating label {
+            font-size: 30px;
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            user-select: none;
+        }
+
+        /* Color para estrellas seleccionadas */
+        .rating input[type="radio"]:checked ~ label,
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: #d94c97;
+        }
+
+        /* Trato al cliente (radio horizontal) */
+        .customer-service-options {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-weight: normal;
+            text-align: center;
+        }
+        .customer-service-options label {
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+            background: #fce4f0;
+            padding: 8px 15px;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            transition: background-color 0.3s, border-color 0.3s;
+            min-width: 70px;
+        }
+        .customer-service-options input[type="radio"] {
+            display: none;
+        }
+        .customer-service-options input[type="radio"]:checked + label {
+            background-color: #fcb8d2;
+            border-color: #d94c97;
+            color: white;
+            font-weight: 700;
+        }
+        .customer-service-options label:hover {
+            background-color: #f9a9c6;
+            border-color: #d94c97;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px 15px 40px;
+                padding: 25px 15px;
+            }
+
+            .rating {
+                justify-content: center;
+            }
+
+            .customer-service-options {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body class="coquette">
+
+    <header>MAR'S 🌸</header>
+
+    <!-- Botón Volver al Inicio -->
+    <a href="index.html" class="back-link" aria-label="Volver a la página principal">
+        <button type="button">⟵ Volver a la página principal</button>
+    </a>
+
+    <div class="container">
+
+        <!-- Imagen decorativa -->
+        <img src="formulario-mars.jpg" alt="Decoración formulario" class="decorativa" />
+
+        <h2>Formulario de Sugerencias y Satisfacción</h2>
+
+        <form action="#" method="post">
+
+            <p><input type="text" name="nombre" placeholder="Tu nombre" required /></p>
+
+            <p><input type="email" name="email" placeholder="Tu correo" required /></p>
+
+            <!-- Rating servicio con estrellas -->
+            <label>¿Qué te pareció el servicio?</label>
+            <div class="rating" role="radiogroup" aria-label="Calificación del servicio">
+                <input type="radio" id="star5" name="service" value="5" required />
+                <label for="star5" title="5 estrellas">&#9733;</label>
+
+                <input type="radio" id="star4" name="service" value="4" />
+                <label for="star4" title="4 estrellas">&#9733;</label>
+
+                <input type="radio" id="star3" name="service" value="3" />
+                <label for="star3" title="3 estrellas">&#9733;</label>
+
+                <input type="radio" id="star2" name="service" value="2" />
+                <label for="star2" title="2 estrellas">&#9733;</label>
+
+                <input type="radio" id="star1" name="service" value="1" />
+                <label for="star1" title="1 estrella">&#9733;</label>
+            </div>
+
+            <!-- Calificación alimentos -->
+            <label for="food-rating">Del 1 al 10, ¿qué tal te parecieron los alimentos?</label>
+            <input type="number" name="food-rating" id="food-rating" min="1" max="10" required />
+
+            <!-- Trato al cliente -->
+            <label>¿Cómo calificas el trato hacia el cliente?</label>
+            <div class="customer-service-options" role="radiogroup" aria-label="Calificación trato al cliente">
+                <input type="radio" id="cs-excelente" name="customer-service" value="Excelente" required />
+                <label for="cs-excelente">Excelente</label>
+
+                <input type="radio" id="cs-bueno" name="customer-service" value="Bueno" />
+                <label for="cs-bueno">Bueno</label>
+
+                <input type="radio" id="cs-regular" name="customer-service" value="Regular" />
+                <label for="cs-regular">Regular</label>
+
+                <input type="radio" id="cs-malo" name="customer-service" value="Malo" />
+                <label for="cs-malo">Malo</label>
+            </div>
+
+            <!-- Sugerencias -->
+            <label for="sugerencia">¿Dejarías alguna sugerencia?</label>
+            <textarea name="sugerencia" id="sugerencia" rows="3" placeholder="Escribe tu sugerencia aquí..."></textarea>
+
+            <!-- Botón enviar -->
+            <input type="submit" value="Enviar" />
+        </form>
+
+    </div>
+
+</body>
+</html>
+
+

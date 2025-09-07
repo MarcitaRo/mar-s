@@ -1,0 +1,58 @@
+/* estilo.css */
+body {
+    background-color: #ffe6f0;
+    font-family: 'Segoe UI', sans-serif;
+    color: #660033;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+header {
+    background-color: #ffb6c1;
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px #c71585;
+}
+
+nav a {
+    margin: 15px;
+    text-decoration: none;
+    color: #c71585;
+    font-weight: bold;
+    border: 2px solid #ffc0cb;
+    padding: 10px 20px;
+    border-radius: 25px;
+    background-color: #fff0f5;
+}
+
+nav a:hover {
+    background-color: #ffc0cb;
+    color: white;
+}
+
+.container {
+    padding: 40px;
+}
+
+button, input[type="submit"] {
+    background-color: #ffc0cb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #ff69b4;
+}
+
+footer {
+    margin-top: 40px;
+    color: #c71585;
+    font-size: 14px;
+}
